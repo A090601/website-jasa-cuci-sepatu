@@ -4,9 +4,18 @@
 
         <div class="flex justify-between items-center h-20">
 
-            <a href="/" class="text-2xl font-bold text-blue-600">
-                👟 ShoeWash
-            </a>
+       <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-3"
+            aria-label="Beranda {{ $setting?->site_name ?? 'ShoeWash' }}">
+            @if ($setting?->logo)
+                <img src="{{ asset('storage/' . ltrim($setting->logo, '/')) }}" alt="Logo {{ $setting->site_name }}"
+                    class="h-10 w-10 shrink-0 rounded-lg object-contain" loading="eager">
+            @else
+                <span
+                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-xl text-white">👟</span>
+            @endif
+            <span
+                class="truncate text-lg font-extrabold tracking-tight text-blue-700 sm:text-xl">{{ $setting?->site_name ?? 'ShoeWash' }}</span>
+        </a>
 
             <ul class="hidden md:flex gap-8">
 
